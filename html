@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEAD//MIND — Leadership Detective</title>
+<style>
+:root{--bg:#080b14;--panel:#111a2a;--panel2:#17243a;--line:#34445f;--cyan:#63e7df;--purple:#b59aff;--gold:#ffca75;--white:#eff5fb;--muted:#9aacc1;--green:#8be0b0;--red:#ff8b9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#27365f 0,transparent 55%),var(--bg);color:var(--white);font:15px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.1;background-image:linear-gradient(45deg,transparent 48%,#60779a 49%,transparent 50%),linear-gradient(-45deg,transparent 48%,#60779a 49%,transparent 50%);background-size:48px 48px}
+.shell{position:relative;max-width:1100px;margin:auto;padding:22px 22px 50px}header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 19px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:900;letter-spacing:.18em}.logo{width:35px;height:35px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font-size:20px;transform:rotate(45deg);box-shadow:0 0 20px #63e7df33}.logo span{transform:rotate(-45deg)}
+.tag,.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:900}.tag{color:var(--muted)}
+.view{display:none;animation:show .3s ease}.view.active{display:block}@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;padding:43px 0 26px}h1{font-size:clamp(39px,6vw,67px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 20px}h1 em{font-style:normal;color:var(--cyan)}.lead{font-size:17px;color:#c0cede;max-width:590px}
+.btn{border:0;background:var(--cyan);color:#071319;font-weight:900;letter-spacing:.06em;padding:13px 20px;border-radius:6px;cursor:pointer}.btn:hover{filter:brightness(1.1);box-shadow:0 0 22px #63e7df33}.btn.alt{background:transparent;border:1px solid #65758d;color:var(--white)}.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.actions{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.battle-art{height:290px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1b2a46,#0d1524);display:grid;place-items:center;position:relative;overflow:hidden}.battle-art:before,.battle-art:after{content:"";position:absolute;border:1px solid #63e7df55;border-radius:50%;width:220px;height:220px}.battle-art:after{width:270px;height:270px;border-style:dashed}
+.emblem{z-index:1;width:115px;height:115px;border-radius:24px;transform:rotate(45deg);background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;box-shadow:0 0 60px #63e7df33}.emblem span{transform:rotate(-45deg);font-size:43px;color:#09131c}
+.float{position:absolute;background:#111e31;border:1px solid var(--line);padding:7px 10px;border-radius:6px;font-size:10px;letter-spacing:.1em;color:#c9d8e8}.f1{top:20px;left:20px}.f2{top:30px;right:18px}.f3{bottom:22px;left:25px}.f4{bottom:20px;right:20px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0 22px}.rule{border:1px solid var(--line);background:#0e1725;padding:15px;border-radius:9px}.rule b{display:block;color:var(--cyan);font-size:12px;margin-bottom:5px}.rule span{font-size:12px;color:var(--muted)}.note{font-size:11px;color:#8298aa;max-width:820px;margin-top:17px}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:27px 0 16px}.game-head h2{font-size:23px;margin:5px 0}.round-pill{border:1px solid #7b633a;color:var(--gold);border-radius:5px;padding:7px 11px;font-size:11px;letter-spacing:.1em}
+.game-grid{display:grid;grid-template-columns:225px 1fr;gap:17px}.sidebar,.arena{background:linear-gradient(145deg,#121e30,#0c1421);border:1px solid var(--line);border-radius:13px;padding:19px}
+.side-label{font-size:10px;letter-spacing:.17em;color:var(--cyan);font-weight:900}.sidebar h3{font-size:16px;margin:6px 0 15px}.round-map{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.round{aspect-ratio:1;border:1px solid #40516a;background:#0b1523;color:#91a6bc;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:12px}.round.current{border-color:var(--cyan);color:var(--cyan);box-shadow:inset 0 0 18px #63e7df18}.round.done{border-color:var(--green);color:var(--green)}
+.token-panel{margin-top:20px;padding:14px;background:#0b1523;border:1px solid #30435b;border-radius:9px}.token-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.token-top strong{color:var(--gold);font-size:17px}.tokens{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.token{width:18px;height:18px;border-radius:50%;border:1px solid #64738b;background:#27344a}.token.used{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px #ffca7555}.sidebar p{font-size:11px;color:var(--muted);margin:15px 0 0}
+.arena-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.arena-top span{font-size:10px;letter-spacing:.15em;color:var(--cyan);font-weight:900}.progress{height:4px;background:#2b3950;border-radius:5px;margin-bottom:21px;overflow:hidden}.progress span{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .2s}
+.scenario{font-size:clamp(21px,3vw,28px);line-height:1.32;margin:0 0 7px}.hint{font-size:12px;color:var(--muted);margin-bottom:17px}
+.phase{font-size:10px;color:var(--gold);font-weight:900;letter-spacing:.15em;margin:20px 0 9px}.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.evidence{background:#0d1929;border:1px solid #34475f;border-radius:8px;padding:13px;text-align:left;color:var(--white);cursor:pointer;min-height:83px}.evidence:hover{border-color:var(--cyan)}.evidence.selected{border-color:var(--gold);background:#272316;box-shadow:inset 0 0 0 1px #ffca7555}.evidence small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px;letter-spacing:.08em}.evidence b{font-size:13px;font-weight:600}.evidence .mark{float:right;color:var(--gold);font-weight:900}
+.sequence{display:grid;gap:8px}.step{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;background:#0d1929;border:1px solid #34475f;border-radius:8px;padding:11px}.step-text{font-size:13px}.step small{display:block;color:var(--muted);font-size:10px}.move{display:flex;gap:5px}.move button{width:30px;height:30px;border:1px solid #526780;background:#17283c;color:var(--cyan);border-radius:6px;cursor:pointer;font-size:15px}.move button:disabled{opacity:.25;cursor:not-allowed}
+.alloc-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}.alloc-hint{font-size:11px;color:var(--muted)}.alloc-hint strong{color:var(--gold)}
+.feedback{margin-top:15px;padding:15px;border-left:3px solid var(--gold);background:#211e1a;color:#ddcfb5;border-radius:0 8px 8px 0;font-size:13px}.feedback b{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em;margin-bottom:5px}
+.result-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:30px 0 20px}.result-title{font-size:clamp(34px,5vw,52px);margin:7px 0 10px}.result-sub{color:var(--muted);max-width:700px}.result-code{border:1px solid var(--line);padding:12px 15px;color:var(--cyan);font-size:11px;letter-spacing:.12em;border-radius:7px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.result-card{background:#0e1725;border:1px solid var(--line);padding:19px;border-radius:11px}.result-card h3{margin:0 0 12px;font-size:12px;color:var(--cyan);letter-spacing:.1em}.result-card li{font-size:13px;color:#bdcddd;margin:7px 0}
+.score-row{display:grid;grid-template-columns:190px 1fr 55px;gap:10px;align-items:center;margin:13px 0;font-size:12px;color:#c2d0de}.meter{height:8px;background:#29374d;border-radius:8px;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.advice{margin-top:13px;padding:17px;border-left:3px solid var(--gold);background:#211e1a;color:#ddcfb5;border-radius:0 8px 8px 0;font-size:13px}.advice b{display:block;color:var(--gold);font-size:11px;letter-spacing:.1em;margin-bottom:5px}
+footer{border-top:1px solid var(--line);margin-top:35px;padding-top:15px;display:flex;justify-content:space-between;color:#71869a;font-size:10px;letter-spacing:.1em}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.battle-art{height:230px}.game-grid{grid-template-columns:1fr}.round-map{grid-template-columns:repeat(8,1fr)}.round{aspect-ratio:1}.result-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:13px}.tag{display:none}.rules{grid-template-columns:1fr}.round-map{grid-template-columns:repeat(4,1fr)}.evidence-grid{grid-template-columns:1fr}.score-row{grid-template-columns:125px 1fr 42px;font-size:10px}}
+@media print{body{background:white;color:#111}.view{display:none!important}#result{display:block!important}.result-card{background:white}.result-card li,.result-sub,.score-row{color:#222}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><div class="logo"><span>✳</span></div><span>LEAD//MIND</span></div><div class="tag">LEADERSHIP DETECTIVE · EVIDENCE MODE</div></header>
+<main>
+<section class="view active" id="welcome">
+<div class="hero"><div><div class="eyebrow">[ NEW GAME / INVESTIGATION MODE ]</div>
+<h1>УДИРДАГЧИЙН<br><em>МӨРДӨН БАЙЦААЛТ</em></h1>
+<p class="lead">Багийн асуудлыг шийдэхийн тулд баримтуудыг шинжилж, гол шалтгааныг илрүүлээд, арга хэмжээний дарааллыг өөрөө байгуул. Энд бэлэн нэг хариулт сонгохгүй — чи өөрөө шийдвэрийн төлөвлөгөө зохионо.</p>
+<div class="actions"><button class="btn" id="start">МӨРДЛӨГ ЭХЛҮҮЛЭХ ↗</button><span style="font-size:11px;color:var(--muted)">6 кейс · Баримт + төлөвлөгөө</span></div></div>
+<div class="battle-art"><span class="float f1">EVIDENCE</span><span class="float f2">ANALYSIS</span><span class="float f3">DECISION</span><span class="float f4">LEADERSHIP</span><div class="emblem"><span>⌕</span></div></div></div>
+<div class="rules"><div class="rule"><b>01 / БАРИМТ ИЛРҮҮЛ</b><span>Кейс бүрийн 4 мэдээллээс асуудлыг тайлбарлах 2 баримтыг сонго.</span></div><div class="rule"><b>02 / АЛХМЫН ДАРААЛАЛ</b><span>3 үйлдлийг чухал гэж үзсэн дарааллаараа эрэмбэл.</span></div><div class="rule"><b>03 / ШИЙДВЭРИЙН ТАЙЛАН</b><span>Кейсүүдээр илэрсэн арга барилын чиг хандлагыг хар.</span></div></div>
+<p class="note">Сургалтын зориулалттай, бие даан боловсруулсан манлайллын симулятор. Албан ёсны сэтгэлзүйн оношилгоо, баталгаажсан тест биш.</p>
+</section>
+<section class="view" id="game">
+<div class="game-head"><div><div class="eyebrow">[ LIVE INVESTIGATION / 02 ]</div><h2>Кейсийн баримтыг шинжил</h2></div><div class="round-pill" id="roundLabel">CASE 01 / 06</div></div>
+<div class="game-grid">
+<aside class="sidebar"><div class="side-label">CASE BOARD</div><h3>Мөрдлөгийн явц</h3><div class="round-map" id="roundMap"></div>
+<div class="token-panel"><div class="token-top"><span>ДУУССАН КЕЙС</span><strong id="remaining">0 / 6</strong></div><div class="tokens" id="tokens"></div></div>
+<p>Эхлээд 2 баримт сонгоно. Дараа нь 3 алхмыг дээрээс доош зөв гэж үзсэн дарааллаар байрлуулна.</p></aside>
+<div class="arena"><div class="arena-top"><span>CASE FILE / БАГИЙН НӨХЦӨЛ</span><span id="count">01 / 06</span></div><div class="progress"><span id="progress" style="width:16.6%"></span></div>
+<h2 class="scenario" id="question"></h2><div class="hint" id="context"></div>
+<div class="phase">PHASE 01 / НОТОЛГОО ОЛОХ — 2 БАРИМТ СОНГО</div><div class="evidence-grid" id="evidence"></div>
+<div class="phase">PHASE 02 / ШИЙДВЭРИЙН ТӨЛӨВЛӨГӨӨ — АЛХМУУДЫГ ЭРЭМБЭЛ</div>
+<p class="hint">↑ ↓ товчоор алхмуудын дарааллыг өөрчил. Чиний хувьд эхлээд хийх ёстой алхмыг хамгийн дээр байрлуул.</p><div class="sequence" id="sequence"></div>
+<div class="alloc-footer"><div class="alloc-hint" id="allocHint">2 баримт сонгож, алхмаа эрэмбэлнэ үү.</div><button class="btn" id="next" disabled>ТӨЛӨВЛӨГӨӨГ БАТАЛГААЖУУЛАХ →</button></div>
+<div class="feedback" id="feedback" style="display:none"><b>CASE DEBRIEF / ШИЙДВЭРИЙН ҮР ДАГАВАР</b><span id="feedbackText"></span></div>
+</div></div></section>
+<section class="view" id="result">
+<div class="eyebrow">[ INVESTIGATION COMPLETE / PROFILE UNLOCKED ]</div>
+<div class="result-head"><div><div class="eyebrow">LEADERSHIP APPROACH PROFILE</div><h1 class="result-title" id="resultName"></h1><p class="result-sub" id="resultDesc"></p></div><div class="result-code">LM / DETECTIVE FILE</div></div>
+<div class="result-grid"><div class="result-card"><h3>ИЛҮҮ ИХ АШИГЛАСАН АРГА БАРИЛ</h3><ul id="strengths"></ul></div><div class="result-card"><h3>АНХААРЧ ХӨГЖҮҮЛЭХ ЗҮЙЛ</h3><ul id="watch"></ul></div></div>
+<div class="result-card" style="margin-top:13px"><h3>ШИЙДВЭРИЙН ХЭВ МАЯГИЙН ЗУРАГЛАЛ</h3><div id="scores"></div></div>
+<div class="advice"><b>DEVELOPMENT SIGNAL / ЗӨВЛӨМЖ</b><span id="tip"></span></div>
+<p class="note">Энэ тайлан нь зөвхөн тоглоомын хүрээнд сонгосон баримт, эрэмбэлсэн алхмуудын давтамжийг харуулна. Манлайллын чадварыг бүхэлд нь тодорхойлохгүй.</p>
+<div class="actions"><button class="btn" id="restart">ДАХИН МӨРДӨХ ↻</button><button class="btn alt" onclick="window.print()">ҮР ДҮНГ ХЭВЛЭХ</button></div>
+</section></main><footer><span>LEAD//MIND — LEADERSHIP DETECTIVE</span><span>DESIGNED FOR LEARNING</span></footer></div>
+<script>
+const domains={
+I:{name:"Нөлөөлөгч манлайлагч",desc:"Чи санаагаа бусдад ойлгуулж, хүмүүсийг зорилгод нэгтгэх, санаачилга өрнүүлэх арга барилыг түлхүү ашиглаж байна.",strengths:["Бусдад зорилго, чиглэлийг ойлгуулахыг эрмэлздэг","Багийнхныг идэвхжүүлж, санаачилгыг дэмждэг","Шийдвэрээ бусдад ойлгомжтой хүргэхэд анхаардаг"],watch:["Бусдын байр суурийг сонсох цаг гаргах","Санаачилгыг хэрэгжүүлэх бодит алхамтай холбох"],tip:"Санаагаа хүргэхийн зэрэгцээ багийнхны саналыг авч, хэрэгжүүлэх хариуцлагыг тодорхой хуваарилаарай."},
+S:{name:"Стратегийн сэтгэлгээтэй манлайлагч",desc:"Чи нөхцөл байдлын шалтгаан, баримт, урт хугацааны үр дагаврыг шинжилж байж шийдвэрлэх хандлагатай.",strengths:["Асуудлын үндсэн шалтгааныг хайдаг","Баримт, мэдээлэлд тулгуурлан шийдвэр гаргахыг эрмэлздэг","Алхам хийхээс өмнө үр дагаврыг тооцдог"],watch:["Шинжилгээг хэт удаан үргэлжлүүлэхгүй байх","Бусдыг шийдвэрийн явцад оролцуулах"],tip:"Баримтаа хангалттай цуглуулсны дараа шийдвэр гаргах хугацаа тогтоож, сонгосон арга хэмжээгээ туршаарай."},
+R:{name:"Харилцаа, хамтын ажиллагааг эрхэмлэгч",desc:"Чи багийн гишүүдийн оролцоо, итгэлцэл, харилцааг анхаарч асуудлыг хамтаар шийдэхийг илүүд үздэг.",strengths:["Багийнхны байр суурийг сонсохыг чухалчилдаг","Харилцаа, итгэлцлийг хамгаалдаг","Шийдвэрт хүмүүсийн оролцоог хангахыг эрмэлздэг"],watch:["Шаардлагатай үед шийдвэрээ хойшлуулахгүй байх","Хүн бүрийн саналыг нэгтгээд тодорхой чиглэл гаргах"],tip:"Бусдыг сонсохын зэрэгцээ ярилцлагын төгсгөлд тодорхой шийдвэр, хариуцах эзэн, хугацааг тогтоогоорой."},
+E:{name:"Хэрэгжүүлэгч манлайлагч",desc:"Чи ажлыг зохион байгуулах, хариуцлага хуваарилах, бодит үр дүнд хүрэх алхмуудыг түрүүнд тавьдаг.",strengths:["Асуудлыг хийх ажлын жагсаалт болгон хувиргадаг","Хугацаа, үүрэг, хариуцлагыг тодорхой болгодог","Үр дүнг хянаж, ажлыг дуусгахад анхаардаг"],watch:["Шийдвэрийн өмнө асуудлын шалтгааныг хангалттай ойлгох","Багийнхны ачаалал, сэтгэл санааг анзаарах"],tip:"Ажлын төлөвлөгөө гаргахын өмнө багийнхны санал, асуудлын шалтгааныг шалгаж, ачааллыг тэнцвэржүүлээрэй."}
+};
+const cases=[
+{q:"Төслийн багийн ажил зогсонги байдалд оржээ. Хугацаа ойртсон ч хэн ч дараагийн алхмаа эхлүүлэхгүй байна.",ctx:"Багийн ахлагчийн хувьд ажлын зогсонги байдлын шалтгааныг илрүүлж, багийг хөдөлгөх шаардлагатай.",e:["Гишүүд зорилгын эцсийн үр дүнг өөр өөрөөр ойлгож байна.","Хоёр гишүүн өмнөх санал зөрөлдөөнөөс болж хамтрахгүй байна.","Ажлын эхний үе шатны хариуцагч тодорхойгүй үлджээ.","Багийнхан шинэ санаа гаргах хүсэлтэй байгаагаа илэрхийлсэн."],a:["Багийнхантай богино уулзалт хийж, хүн бүрийн ойлголт ба саналыг сонсох","Төслийн зорилго, амжилтын шалгуурыг нэг өгүүлбэрээр тодорхойлох","Эхний ажлуудыг эзэн, хугацаатай нь хуваарилж эхлүүлэх"],tags:["R","I","E"],fb:"Энэ кейсэд багийн ойлголцол, зорилгын тодорхой байдал, ажлын эзэн чухал. Шийдвэрийн дараалал нь хүмүүсийг сонсох, чиглэлээ нэгтгэх, хэрэгжүүлэх алхмыг тодорхойлох гурвыг хэрхэн уялдуулж байгааг харуулна."},
+{q:"Багийн хоёр гишүүн нэг ажлыг өөр өөр аргаар хийхээр зөрчилдөж, бусад гишүүд талцаж эхэллээ.",ctx:"Зөрчил даамжрахаас өмнө шалтгааныг ойлгож, хамтын шийдвэрт хүрэх хэрэгтэй.",e:["Хоёр тал өөр өөр мэдээлэлд тулгуурлаж байна.","Бусад гишүүд асуудлын талаар өөрийн байр сууриа хэлэхээс зайлсхийж байна.","Хугацаа дуусахад хоёр өдөр үлдсэн.","Хоёр хувилбарын аль аль нь тодорхой давуу талтай."],a:["Хоёр талын үндэслэл, мэдээллийг харьцуулж шалгах","Талуудыг ээлжлэн сонсож, нийтлэг зорилгыг сануулах","Шийдвэр гаргаж, сонгосон аргын дагуу үүрэг ба хугацааг тохирох"],tags:["S","R","E"],fb:"Зөрчлийг шийдэхэд бодит мэдээлэл, харилцан сонсох байдал, шийдвэрийг хэрэгжүүлэх сахилга гурвын тэнцвэр чухал."},
+{q:"Шинэ төсөл эхлүүлэх боломж гарсан ч багийнхан эрсдэлээс болгоомжилж, санаачилга гаргахгүй байна.",ctx:"Боломжийг үнэлэхийн зэрэгцээ багт итгэл төрүүлж, эхний туршилтыг төлөвлөх шаардлагатай.",e:["Шинэ санааг хэрэглэгчдээс туршиж үзээгүй байна.","Багийн зарим гишүүн алдаа гаргавал буруутгагдана гэж санаа зовж байна.","Төсөлд ашиглаж болох бага хэмжээний нөөц бий.","Зах зээлийн мэдээлэлд хоёр өөр чиг хандлага ажиглагдаж байна."],a:["Боломж, эрсдэлийн мэдээллийг цуглуулж харьцуулж шалгах","Багт туршилтын зорилго, ач холбогдлыг ойлгуулж урам өгөх","Бага хүрээнд турших ажил, хугацаа, шалгуурыг тогтоох"],tags:["S","I","E"],fb:"Шинэ боломжийг хэрэгжүүлэхэд судалгаа, итгэл төрүүлэх харилцаа, хязгаартай туршилтын төлөвлөгөө харилцан нөхдөг."},
+{q:"Төслийн гүйцэтгэл буурч, багийн зарим гишүүн ажлын ачаалал их байгааг хэлж эхэллээ.",ctx:"Асуудлыг зөвхөн хугацаагаар бус, ажлын хуваарилалт болон багийн нөхцөлөөр нь харах хэрэгтэй.",e:["Хоёр гишүүн бусдаасаа илүү олон үүрэг хүлээжээ.","Ажлын тайлан сүүлийн долоо хоногт шинэчлэгдээгүй байна.","Зарим ажил давхар хийгдэж, цаг үрэгдэж байна.","Багийнхан зорилгын ач холбогдлыг ойлгож байгаа."],a:["Гишүүдтэй ярилцаж, ачаалал ба тулгарч буй саадыг тодруулах","Ажлын явц, давхардал, хугацааны мэдээллийг шалгах","Үүргийг дахин хуваарилж, хяналтын цэгүүд тогтоох"],tags:["R","S","E"],fb:"Энд хүмүүсийн ачааллыг сонсох, ажлын бодит явцыг шалгах, зохион байгуулалтыг шинэчлэх дараалал чухал."},
+{q:"Танилцуулгын өдөр ойртсон боловч багийн бэлтгэсэн материалууд хоорондоо нийцэхгүй байна.",ctx:"Багийн ажлыг нэгтгэж, мэдээллийн зөрүүг арилган, хугацаанд нь дуусгах шаардлагатай.",e:["Гишүүд танилцуулгын гол мессежийг өөр өөрөөр ойлгожээ.","Хэсэг бүрийн мэдээлэл өөр өөр эх сурвалжаас авсан байна.","Зарим гишүүн өөрийн хэсгийг дуусгасан ч нэгтгэх хүн алга.","Багийнхан танилцуулгын хэлбэрийг илүү сонирхолтой болгох саналтай."],a:["Нэгдсэн гол санаа, бүтэц, шалгуурыг багтай тохирох","Эх сурвалж, тоо баримт, агуулгын зөрүүг нягтлах","Материал нэгтгэх эзэн, эцсийн хугацаа, шалгах дарааллыг тогтоох"],tags:["I","S","E"],fb:"Нэгдсэн мессеж, баримтын үнэн зөв байдал, тодорхой зохион байгуулалт нь чанартай танилцуулгын суурь болдог."},
+{q:"Төслийн ажил амжилттай дууссан ч дараагийн удаа ижил алдаа давтагдах эрсдэлтэй байна.",ctx:"Амжилтыг тэмдэглэхээс гадна багийн туршлагыг суралцах боломж болгон хувиргах хэрэгтэй.",e:["Зарим гишүүн ажлын явцад гарсан хүндрэлээ хэлэхийг хүсэж байна.","Төслийн эхний төлөвлөгөөнд хугацааны тооцоо дутуу байсан.","Хэрэглэгчдээс эерэг санал ирсэн ч сайжруулах хүсэлт бас байна.","Дараагийн төслийн эхлэх хугацаа хараахан батлагдаагүй."],a:["Багийн гишүүдийн туршлага, саналыг сонсож нэгтгэх","Үр дүн, алдаа, шалтгааныг баримтаар дүгнэх","Сайжруулах ажлуудыг тэмдэглэж, дараагийн төсөлд хэрэглэх"],tags:["R","S","E"],fb:"Суралцдаг баг амжилт, алдааг хоёуланг нь ашигладаг. Хүмүүсийн санал, баримтад суурилсан дүгнэлт, сайжруулалтын хэрэгжилт чухал."}
+];
+let idx=0, selected=cases.map(()=>[]), orders=cases.map(c=>c.a.map((_,i)=>i)), submitted=cases.map(()=>false);
+const $=id=>document.getElementById(id);
+function view(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function renderMap(){$("roundMap").innerHTML=cases.map((_,i)=>`<div class="round ${i===idx?"current":submitted[i]?"done":""}">${submitted[i]?"✓":String(i+1).padStart(2,"0")}</div>`).join("")}
+function renderTokens(){let n=submitted.filter(Boolean).length;$("remaining").textContent=n+" / 6";$("tokens").innerHTML=Array.from({length:6},(_,i)=>`<span class="token ${i<n?"used":""}"></span>`).join("")}
+function render(){
+ const c=cases[idx];$("question").textContent=c.q;$("context").textContent=c.ctx;$("count").textContent=String(idx+1).padStart(2,"0")+" / 06";$("roundLabel").textContent="CASE "+String(idx+1).padStart(2,"0")+" / 06";$("progress").style.width=((idx+1)/6*100)+"%";
+ $("evidence").innerHTML=c.e.map((x,i)=>`<button class="evidence ${selected[idx].includes(i)?"selected":""}" data-i="${i}"><small>CLUE 0${i+1} ${selected[idx].includes(i)?" · СОНГОСОН":""}</small><b>${x}</b><span class="mark">${selected[idx].includes(i)?"✓":""}</span></button>`).join("");
+ $("evidence").querySelectorAll("button").forEach(b=>b.onclick=()=>{let n=+b.dataset.i,arr=selected[idx];if(arr.includes(n))selected[idx]=arr.filter(x=>x!==n);else if(arr.length<2)arr.push(n);submitted[idx]=false;render()});
+ $("sequence").innerHTML=orders[idx].map((action,pos)=>`<div class="step"><div class="step-text"><small>АЛХАМ ${pos+1}</small>${c.a[action]}</div><div class="move"><button data-pos="${pos}" data-dir="-1" ${pos===0?"disabled":""}>↑</button><button data-pos="${pos}" data-dir="1" ${pos===2?"disabled":""}>↓</button></div></div>`).join("");
+ $("sequence").querySelectorAll("button").forEach(b=>b.onclick=()=>{let p=+b.dataset.pos,d=+b.dataset.dir,q=p+d;if(q<0||q>2)return;let arr=orders[idx];[arr[p],arr[q]]=[arr[q],arr[p]];submitted[idx]=false;render()});
+ $("feedback").style.display=submitted[idx]?"block":"none";if(submitted[idx])$("feedbackText").textContent=c.fb;
+ $("allocHint").innerHTML=`Сонгосон баримт: <strong>${selected[idx].length}/2</strong> · Төлөвлөгөө: <strong>3 алхам</strong>`;
+ $("next").disabled=!submitted[idx]&&selected[idx].length!==2;$("next").textContent=submitted[idx]?(idx===5?"ТАЙЛАН ҮЗЭХ →":"ДАРААГИЙН КЕЙС →"):"ТӨЛӨВЛӨГӨӨГ БАТАЛГААЖУУЛАХ →";
+ renderMap();renderTokens();
+}
+function showResult(){
+ const counts={I:0,S:0,R:0,E:0};
+ cases.forEach((c,i)=>{
+   selected[i].forEach(n=>{counts[c.tags[n%3]]+=1});
+   counts[c.tags[orders[i][0]]]+=2;
+ });
+ const ranked=Object.entries(counts).sort((a,b)=>b[1]-a[1]),max=ranked[0][1],tops=ranked.filter(x=>x[1]===max);
+ const d=domains[tops[0][0]];
+ $("resultName").textContent=tops.length>1?"Хосолмол манлайллын арга барил":d.name;
+ $("resultDesc").textContent=tops.length>1?"Чиний төлөвлөгөөнд хэд хэдэн манлайллын арга барил ойролцоо давтамжтай илэрлээ. Энэ нь нөхцөлөөс хамааран өөр өөр арга ашиглаж байгааг харуулж болно.":d.desc;
+ $("strengths").innerHTML=(tops.length>1?tops.flatMap(x=>domains[x[0]].strengths).slice(0,4):d.strengths).map(x=>`<li>${x}</li>`).join("");
+ $("watch").innerHTML=(tops.length>1?tops.flatMap(x=>domains[x[0]].watch).slice(0,4):d.watch).map(x=>`<li>${x}</li>`).join("");
+ $("tip").textContent=tops.length>1?"Өөр өөр арга барилыг нөхцөлдөө тохируулан ашиглахын зэрэгцээ шийдвэрийнхээ үндэслэлийг багтаа тайлбарлаж байгаарай.":d.tip;
+ $("scores").innerHTML=ranked.map(([k,v])=>`<div class="score-row"><span>${domains[k].name}</span><div class="meter"><span style="width:${v/Math.max(1,ranked[0][1])*100}%"></span></div><b>${v} дохио</b></div>`).join("");
+ view("result");
+}
+$("start").onclick=()=>{idx=0;selected=cases.map(()=>[]);orders=cases.map(c=>c.a.map((_,i)=>i));submitted=cases.map(()=>false);render();view("game")};
+$("next").onclick=()=>{if(!submitted[idx]){if(selected[idx].length!==2)return;submitted[idx]=true;render();return;}if(idx<5){idx++;render()}else showResult()};
+$("restart").onclick=()=>{idx=0;selected=cases.map(()=>[]);orders=cases.map(c=>c.a.map((_,i)=>i));submitted=cases.map(()=>false);view("welcome")};
+</script></body></html>
